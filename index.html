@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBAN </title>
+  <style>
+    /* تصميم الصفحة بالكامل */
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #c2efce; 
+    }
+
+    #number {
+      font-size: 20px;
+      margin-bottom: 30px;
+      user-select: none; /* منع تحديد الرقم */
+      color: #253d2d;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 9px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #4CAF50;
+      color: white;
+      transition: background-color 0.3s ease;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    /* مناسب للشاشات الصغيرة */
+    @media (max-width: 600px) {
+      #number {
+        font-size: 18px;
+      }
+      button {
+        padding: 12px 25px;
+        font-size: 1em;
+      }
+    }
+   
+     .card {
+      max-width: 590px;
+      margin: 30px auto;
+      padding: 50px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 9px 18px rgba(20,20,40,0.06);
+    }
+    .image-container{
+        width: 277px;
+        height: 200px;
+        overflow: hidden;
+    }
+    .image-container img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(190%) brightness(90%) blur(0px);
+    }
+  </style>
+</head>
+<body>
+<div class="image-container" style="text-align: center;">
+<img  src="https://i.ibb.co/BVb28GKq/tubli-logo.png" alt="tubli-logo" border="0"></a>
+</div>
+
+   <div class="card" style="text-align: center; color:rgb(71, 78, 71);font-family: 'Times New Roman', Times, serif;font-size: 23px;">
+    <h2>IBAN - رقم الآيبـان</h2>
+  <div id="number">BH33BIBB00100000192287</div>
+  <button onclick="copyNumber()">نسخ </button>
+ </div>
+
+  <script>
+    function copyNumber() {
+      const number = document.getElementById("number").innerText;
+      navigator.clipboard.writeText(number).then(() => {
+        alert("تم النسخ !");
+      }).catch(err => {
+        console.error("فشل النسخ: ", err);
+      });
+    }
+  </script>
+
+</body>
+</html>
